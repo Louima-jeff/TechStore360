@@ -1,0 +1,13 @@
+CREATE DATABASE IF NOT EXISTS techstore360 CHARACTER SET utf8mb4;
+USE techstore360;
+CREATE TABLE IF NOT EXISTS categoria (id INT PRIMARY KEY, nombre VARCHAR(30) NOT NULL UNIQUE);
+INSERT IGNORE INTO categoria VALUES (1,'Computador'),(2,'Celular'),(3,'Accesorio');
+CREATE TABLE IF NOT EXISTS producto (id INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(100) NOT NULL, precio DECIMAL(12,2) NOT NULL, stock INT NOT NULL, categoria_id INT NOT NULL, FOREIGN KEY(categoria_id) REFERENCES categoria(id), CHECK(precio>0), CHECK(stock>=0));
+CREATE TABLE IF NOT EXISTS venta (id INT AUTO_INCREMENT PRIMARY KEY, producto_id INT NULL, producto_nombre VARCHAR(100) NOT NULL, cantidad INT NOT NULL, precio_unitario DECIMAL(12,2) NOT NULL, fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY(producto_id) REFERENCES producto(id) ON DELETE SET NULL);
+CREATE TABLE IF NOT EXISTS movimiento (id INT AUTO_INCREMENT PRIMARY KEY, producto_nombre VARCHAR(100) NOT NULL, accion VARCHAR(20) NOT NULL, stock_anterior INT NULL, stock_nuevo INT NULL, fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+DROP TRIGGER IF EXISTS producto_al_insertar;
+DROP TRIGGER IF EXISTS producto_al_actualizar;
+DROP TRIGGER IF EXISTS producto_al_eliminar;
+CREATE TRIGGER producto_al_insertar AFTER INSERT ON producto FOR EACH ROW INSERT INTO movimiento(producto_nombre,accion,stock_nuevo) VALUES(NEW.nombre,'REGISTRO',NEW.stock);
+CREATE TRIGGER producto_al_actualizar AFTER UPDATE ON producto FOR EACH ROW INSERT INTO movimiento(producto_nombre,accion,stock_anterior,stock_nuevo) VALUES(NEW.nombre,'ACTUALIZACION',OLD.stock,NEW.stock);
+CREATE TRIGGER producto_al_eliminar AFTER DELETE ON producto FOR EACH ROW INSERT INTO movimiento(producto_nombre,accion,stock_anterior) VALUES(OLD.nombre,'ELIMINACION',OLD.stock);
