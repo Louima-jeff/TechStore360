@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="techstore.controller.InventarioController" spacing="12" style="-fx-padding: 22; -fx-background-color: #f1f5f9;">
+ <Label text="TechStore360 | Gestión de inventario" style="-fx-font-size: 24; -fx-font-weight: bold;"/>
+ <HBox spacing="8"><Button text="Vender" onAction="#vender"/><Button text="Ventas" onAction="#ventas"/><Button text="Historial" onAction="#historial"/><Button text="Reportes" onAction="#reporte"/></HBox>
+ <HBox spacing="8"><TextField fx:id="buscar" promptText="Buscar por código, nombre o categoría" HBox.hgrow="ALWAYS"/><Button text="Recargar" onAction="#recargar"/></HBox>
+ <TableView fx:id="tabla" VBox.vgrow="ALWAYS"><columns><TableColumn fx:id="colId" text="ID" prefWidth="60"/><TableColumn fx:id="colNombre" text="Producto" prefWidth="250"/><TableColumn fx:id="colTipo" text="Categoría" prefWidth="140"/><TableColumn fx:id="colPrecio" text="Precio" prefWidth="130"/><TableColumn fx:id="colStock" text="Stock" prefWidth="80"/><TableColumn fx:id="colGarantia" text="Garantía" prefWidth="130"/></columns></TableView>
+ <HBox spacing="8"><TextField fx:id="nombre" promptText="Nombre" HBox.hgrow="ALWAYS"/><TextField fx:id="precio" promptText="Precio" prefWidth="110"/><TextField fx:id="stock" promptText="Stock" prefWidth="80"/><ComboBox fx:id="categoria" prefWidth="140"/></HBox>
+ <HBox spacing="8"><Button text="Registrar" onAction="#registrar"/><Button text="Actualizar" onAction="#actualizar"/><Button text="Eliminar" onAction="#eliminar"/><Button text="Limpiar" onAction="#limpiar"/></HBox><Label fx:id="total"/><Label fx:id="mensaje" wrapText="true"/>
+</VBox>
